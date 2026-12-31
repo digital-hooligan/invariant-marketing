@@ -253,7 +253,7 @@ export function ContactForm({ inquiryType }: { inquiryType: InquiryType }) {
             as="textarea"
             required
             error={e.problem}
-            hint="What would Invariant own? Integration, identity, automation — whatever is defined so far."
+            hint="What would Invariant own? Integration, software, automation — whatever is defined so far."
             defaultValue={v.problem}
           />
           <Field

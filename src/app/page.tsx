@@ -16,7 +16,7 @@ import { PROJECT_INTAKE_HREF, TEAMING_INTAKE_HREF } from "@/content/intake";
 const TITLE =
   "Invariant — Software integration and modernization for federal prime contractors";
 const DESCRIPTION =
-  "Invariant is an SBA-certified SDVOSB that helps federal primes connect applications and data, integrate identity and access, and automate workflows with human review.";
+  "Invariant is an SBA-certified SDVOSB that helps federal primes build and integrate software, connect applications and data, and automate workflows with human review.";
 
 const DEFAULT_SOCIAL_IMAGE = {
   url: "/social/og-default.png",
@@ -164,7 +164,7 @@ export default function HomePage() {
             }}
           >
             Invariant is an SBA-certified SDVOSB that helps federal primes
-            connect applications and data, integrate identity and access, and
+            build and integrate software, connect applications and data, and
             automate workflows with human review.
           </p>
 

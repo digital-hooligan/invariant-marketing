@@ -21,7 +21,7 @@ import {
 import { TEAMING_INTAKE_HREF } from "@/content/intake";
 
 const DESCRIPTION =
-  "Digital Hooligan LLC, operating as Invariant, is an SBA-certified SDVOSB for mission systems engineering and federal technology delivery: systems integration, ICAM/PKI modernization, technical product delivery, and applied AI/ML for prime teaming and subcontracting. UEI, CAGE, NAICS, and teaming details.";
+  "Digital Hooligan LLC, operating as Invariant, is an SBA-certified SDVOSB for mission systems engineering and federal technology delivery: systems integration, software engineering, technical product delivery, and applied AI/ML for prime teaming and subcontracting. UEI, CAGE, NAICS, and teaming details.";
 
 const DEFAULT_SOCIAL_IMAGE = {
   url: "/social/og-default.png",

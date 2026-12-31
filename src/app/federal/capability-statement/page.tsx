@@ -16,7 +16,7 @@ import {
 } from "@/content/federal";
 
 const DESCRIPTION =
-  "Federal capability statement for Digital Hooligan LLC d/b/a Invariant — an SBA-certified SDVOSB for prime teaming and subcontracting in mission systems engineering, systems integration, ICAM/PKI modernization, technical product delivery, and applied AI/ML.";
+  "Federal capability statement for Digital Hooligan LLC d/b/a Invariant — an SBA-certified SDVOSB for prime teaming and subcontracting in mission systems engineering, systems integration, software engineering, technical product delivery, and applied AI/ML.";
 
 const DEFAULT_SOCIAL_IMAGE = {
   url: "/social/og-default.png",
