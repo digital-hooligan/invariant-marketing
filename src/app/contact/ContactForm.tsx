@@ -1,9 +1,10 @@
 "use client";
 
-import { useActionState } from "react";
+import { useActionState, useEffect, useRef } from "react";
 import { useFormStatus } from "react-dom";
 import { submitContact, type ContactState } from "./actions";
-import { DIRECT_CONTACT_EMAIL, type InquiryType } from "@/content/intake";
+import { DirectEmail } from "@/components/contact/DirectEmail";
+import type { InquiryType } from "@/content/intake";
 
 const INITIAL: ContactState = { status: "idle" };
 
@@ -122,14 +123,8 @@ function DeliveryFailedNotice() {
       role="alert"
     >
       We couldn&apos;t send your inquiry from this form. Your details are still
-      below. Email us directly at{" "}
-      <a
-        href={`mailto:${DIRECT_CONTACT_EMAIL}`}
-        style={{ color: "var(--mk-color-link)" }}
-      >
-        {DIRECT_CONTACT_EMAIL}
-      </a>{" "}
-      and we&apos;ll respond within 2–3 business days.
+      below. Email us directly and we&apos;ll respond within 2–3 business
+      days: <DirectEmail />
     </div>
   );
 }
@@ -137,10 +132,21 @@ function DeliveryFailedNotice() {
 export function ContactForm({ inquiryType }: { inquiryType: InquiryType }) {
   const [state, action] = useActionState(submitContact, INITIAL);
   const isTeaming = inquiryType === "teaming";
+  const resultRef = useRef<HTMLDivElement>(null);
+
+  // The result renders at the top of a form taller than most screens; without
+  // this, a visitor who pressed Send sees nothing change.
+  useEffect(() => {
+    if (state.status === "idle") return;
+    resultRef.current?.focus({ preventScroll: true });
+    resultRef.current?.scrollIntoView({ block: "center" });
+  }, [state]);
 
   if (state.status === "success") {
     return (
       <div
+        ref={resultRef}
+        tabIndex={-1}
         className="rounded-[var(--mk-radius-lg)] border p-8 flex flex-col gap-3"
         style={{
           borderColor: "var(--mk-color-success)",
@@ -190,9 +196,15 @@ export function ContactForm({ inquiryType }: { inquiryType: InquiryType }) {
         style={{ position: "absolute", left: "-9999px" }}
       />
 
-      {state.status === "error" && state.deliveryFailed && <DeliveryFailedNotice />}
+      {state.status === "error" && state.deliveryFailed && (
+        <div ref={resultRef} tabIndex={-1}>
+          <DeliveryFailedNotice />
+        </div>
+      )}
       {state.status === "error" && hasFieldErrors && (
         <div
+          ref={resultRef}
+          tabIndex={-1}
           className="rounded-[var(--mk-radius-md)] border px-4 py-3 text-sm"
           style={{
             borderColor: "var(--mk-color-danger)",
