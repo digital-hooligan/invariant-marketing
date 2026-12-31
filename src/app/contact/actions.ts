@@ -62,9 +62,15 @@ type Outcome =
   | "invalid"
   | "honeypot";
 
-/** Log only the inquiry type and outcome — never submitted content. */
-function logOutcome(inquiryType: string, outcome: Outcome) {
-  const line = JSON.stringify({ event: "contact_inquiry", inquiryType, outcome });
+/** Log only the inquiry type, outcome and the mail provider's error code —
+ *  never submitted content. */
+function logOutcome(inquiryType: string, outcome: Outcome, reason?: string) {
+  const line = JSON.stringify({
+    event: "contact_inquiry",
+    inquiryType,
+    outcome,
+    ...(reason ? { reason } : {}),
+  });
   if (outcome === "delivery_error" || outcome === "not_configured") {
     console.error(line);
   } else {
@@ -185,7 +191,7 @@ export async function submitContact(
     });
 
     if (error) {
-      logOutcome(inquiryType, "delivery_error");
+      logOutcome(inquiryType, "delivery_error", error.name);
       return { status: "error", deliveryFailed: true, values };
     }
 

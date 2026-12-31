@@ -2,11 +2,11 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { MkSection } from "@/components/mk/MkSection";
 import {
-  DIRECT_CONTACT_EMAIL,
   PROJECT_INTAKE_HREF,
   TEAMING_INTAKE_HREF,
   type InquiryType,
 } from "@/content/intake";
+import { DirectEmail } from "@/components/contact/DirectEmail";
 import { ContactForm } from "./ContactForm";
 
 const DEFAULT_SOCIAL_IMAGE = {
@@ -230,14 +230,7 @@ export default async function ContactPage({
               Fractional Systems Partner support.
             </p>
             <p>
-              Prefer email? Write to{" "}
-              <a
-                href={`mailto:${DIRECT_CONTACT_EMAIL}`}
-                style={{ color: "var(--mk-color-link)" }}
-              >
-                {DIRECT_CONTACT_EMAIL}
-              </a>
-              .
+              Prefer email? Write to <DirectEmail />
             </p>
           </div>
 

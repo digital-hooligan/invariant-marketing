@@ -81,7 +81,7 @@ export const CAPABILITY_TIER_LABEL: Record<CapabilityTier, string> = {
  *  Used by /federal and /federal/capability-statement. */
 export const FEDERAL_POSITIONING = {
   headline: "Mission systems engineering & federal technology delivery",
-  focus: "Systems integration | ICAM/PKI modernization | Technical product delivery",
+  focus: "Systems integration | Intelligent automation | Technical product delivery",
   summary:
     "Invariant supports federal primes with mission systems engineering, technical integration, product leadership, and applied AI/ML workflow development. We translate operational requirements into scoped work packages, testable acceptance criteria, and documented technical handoffs.",
 } as const;
@@ -134,11 +134,11 @@ export const FEDERAL_PRIME_WORK_PACKAGES: ReadonlyArray<{
     ],
   },
   {
-    title: "03 — ICAM/PKI modernization support",
+    title: "03 — Application & data integration",
     steps: [
-      "EJBCA upgrade dependencies",
-      "RBAC/ABAC review and identity test cases",
-      "Readiness documentation",
+      "Interface and API work",
+      "Data mapping and validation",
+      "Automated tests and handoff documentation",
     ],
   },
   {
@@ -155,18 +155,18 @@ export const FEDERAL_PRIME_WORK_PACKAGES: ReadonlyArray<{
  *  capability statement PDF. Do not embellish. /company keeps
  *  FOUNDER_EXPERIENCE.bio. */
 export const FEDERAL_FOUNDER_BACKGROUND = {
-  bio: "Courtez Cannady is a U.S. Marine Corps veteran with experience in RF/SATCOM operations, systems engineering, and technical product management for USMC SATCOM systems. Subsequent professional experience includes DoD ICAM/PKI delivery, EJBCA modernization, identity QA, Army cloud governance, and applied AI/ML workflow development and automation.",
+  bio: "Courtez Cannady is a U.S. Marine Corps veteran with experience in RF/SATCOM operations, systems engineering, and technical product management for USMC SATCOM systems. Subsequent professional experience includes DoD enterprise technology delivery, Army cloud governance, and applied AI/ML workflow development and automation.",
   areas: [
     "USMC RF/SATCOM operations and product management",
     "Systems engineering",
-    "DoD ICAM/PKI delivery and EJBCA modernization",
+    "DoD enterprise technology delivery",
     "Applied AI/ML workflow development",
   ] as const,
 };
 
 /** Used by the homepage. The federal pages use FEDERAL_CORE_CAPABILITIES.
- *  Ordered to match the homepage: integration leads, identity is the
- *  specialty, workflow automation supports. */
+ *  Ordered to match the homepage: integration leads, software engineering is
+ *  the specialty, workflow automation supports. */
 export const FEDERAL_CAPABILITIES: ReadonlyArray<{
   title: string;
   tier: CapabilityTier;
@@ -178,19 +178,14 @@ export const FEDERAL_CAPABILITIES: ReadonlyArray<{
     body: "Connect existing applications, services, and data sources. Interface and API work, data mapping and validation, and migration support — delivered with tests and documentation a prime's team can sustain.",
   },
   {
-    title: "Identity & Access Integration",
+    title: "Enterprise Software Engineering",
     tier: "specialty",
-    body: "ICAM engineering: onboarding applications to existing identity providers, authentication and authorization, role- and attribute-based access, and access testing aligned to enterprise and DoD identity patterns.",
+    body: "Custom application development for regulated environments — architecture, secure coding, testing, deployment, and documentation built to fit existing sustainment processes.",
   },
   {
     title: "Workflow Automation",
     tier: "supporting",
     body: "Bounded automation tied to a specific operational process. Explicit scope, defined inputs and outputs, and human review at each checkpoint — accountable automation, not a replacement for oversight.",
-  },
-  {
-    title: "Enterprise Software Engineering",
-    tier: "additional",
-    body: "Custom application development for regulated environments — architecture, secure coding, testing, deployment, and documentation built to fit existing sustainment processes.",
   },
   {
     title: "Rapid Prototyping & Applied R&D",
@@ -217,11 +212,11 @@ export const FEDERAL_WORK_PACKAGE_EXAMPLES: ReadonlyArray<{
     ],
   },
   {
-    title: "Identity provider onboarding",
+    title: "Workflow automation with human review",
     steps: [
-      "Onboard an application to the program's existing identity provider",
-      "Map application roles to identity groups and attributes",
-      "Test access for each role and document the configuration",
+      "Define one operational process with its inputs and outputs",
+      "Build the automation with a human-review checkpoint",
+      "Test it against agreed cases and document the configuration",
     ],
   },
 ];
@@ -240,8 +235,8 @@ export const FEDERAL_DIFFERENTIATORS: ReadonlyArray<{
   body: string;
 }> = [
   {
-    title: "DoD ICAM/PKI modernization",
-    body: "Enterprise ICAM delivery, EJBCA modernization, RBAC/ABAC requirements, identity QA, and test planning.",
+    title: "Software engineering & integration",
+    body: "Custom applications, API and data integration, secure coding, automated tests, and handoff documentation.",
   },
   {
     title: "Technical delivery leadership",
@@ -263,14 +258,13 @@ export const FOUNDER_EXPERIENCE = {
   name: "Courtez Cannady",
   role: "Founder",
   // Founder-approved wording (2026-11-13). Do not embellish.
-  bio: "Courtez Cannady is the founder of Invariant and a U.S. Marine Corps veteran. His professional background includes DoD enterprise technology delivery, identity, credential, and access management (ICAM), and C4ISR systems integration.",
+  bio: "Courtez Cannady is the founder of Invariant and a U.S. Marine Corps veteran. His professional background includes DoD enterprise technology delivery and C4ISR systems integration.",
   disclaimer:
     "The following reflects the founder's individual professional background. It is not represented as corporate past performance of Digital Hooligan LLC.",
   summary:
     "Invariant is led by a U.S. Marine Corps veteran with professional experience in DoD enterprise technology delivery. That background informs how the company scopes, builds, and sustains technical work for mission environments.",
   areas: [
     "DoD enterprise technology delivery",
-    "Identity and access management (ICAM)",
     "C4ISR and systems integration",
     "Software engineering and applied R&D",
   ] as const,
@@ -278,10 +272,10 @@ export const FOUNDER_EXPERIENCE = {
 
 export const FEDERAL_TEAMING = {
   intro:
-    "Invariant welcomes prime teaming and subcontracting discussions on defined work packages in mission systems engineering, systems integration, ICAM/PKI modernization, technical product delivery, and applied AI/ML. We are an engineering partner — not a commodity staffing provider.",
+    "Invariant welcomes prime teaming and subcontracting discussions on defined work packages in mission systems engineering, systems integration, software engineering, technical product delivery, and applied AI/ML. We are an engineering partner — not a commodity staffing provider.",
   items: [
     "Prime-led task orders, embedded support, and scoped SOW subcontracts",
-    "Product delivery, systems integration and verification, ICAM QA, and bounded AI/ML pilots",
+    "Product delivery, systems integration and verification, software QA, and bounded AI/ML pilots",
     "SBIR/STTR feasibility and prototypes where solicitation and teaming rules permit",
     "Work in authorized prime-hosted environments, with safeguarding and access controls per contract",
   ] as const,
@@ -292,6 +286,6 @@ export const FEDERAL_TEAMING = {
 export const FEDERAL_FOCUS_AREAS: ReadonlyArray<string> = [
   "Navy/Marine Corps C4ISR and mission systems",
   "Army modernization",
-  "Federal ICAM/PKI",
+  "Systems integration and intelligent automation",
   "Applied AI/ML",
 ];

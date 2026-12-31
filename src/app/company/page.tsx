@@ -221,7 +221,7 @@ export default function CompanyPage() {
               className="text-sm leading-[1.65]"
               style={{ color: "var(--mk-color-text-muted)" }}
             >
-              DoD enterprise technology and identity experience described on
+              DoD enterprise technology experience described on
               this site belongs to the founder as an individual. It is not
               represented as corporate federal past performance of Digital
               Hooligan LLC.
